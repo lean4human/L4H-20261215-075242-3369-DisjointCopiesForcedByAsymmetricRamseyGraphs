@@ -12,22 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "ff1b5488e85490020741875ede7196f0e04b0dc284c9115f35d083e761d93997",
-      "source": {
-        "revision": "67818c823ebe3147b4716e496fe038ccabba4025",
-        "path": "README.md",
-        "sha256": "d323995eea26d43a695dd52b586464d4ff13a138fa687c41e3d28696b525bd7e",
-        "authors": [
-          "S. A. Burr",
-          "P. Erdős",
-          "R. J. Faudree",
-          "C. C. Rousseau",
-          "R. H. Schelp"
-        ],
-        "locator": "Printed p. 192, Multiple Copies, opening paragraph and the complete-host lower bound proposed there.",
-        "prior_credit": "Burr, Erdős, Faudree, Rousseau and Schelp proposed the bound on p. 192 and proved weaker bounds on p. 193. Setting the targets to an edge and a three-leaf star gives a counterexample, using the single-star coloring observation from p. 188."
-      },
       "reading": {
         "en": {
           "statement": "Let $G$ be a finite simple graph with at least one vertex, let $H$ and $F$ be finite simple graphs, and let $m,n\\ge 1$ be integers. If $F\\to(mG,nH)$, must $F$ contain at least $\\left\\lfloor r(mG,nH)/|V(G)|\\right\\rfloor$ pairwise vertex-disjoint copies of $G$?",
@@ -39,7 +23,47 @@
           "title": "非对角 Ramsey 图中顶点不交副本的完全图下界",
           "value": "冻结目标明确断言对任意有限宿主中第一种图的副本数下界，允许用一个固定反例否证。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "g=1 与 m=n=1 均可取。空 H 使蓝目标为空、顶点阈值为零并只要求零个 G。星图反例在严格大于零的图阶和重数上成立。",
+        "correspondence": {
+          "conclusion": "结论要求在 F 本身找到至少取整后的顶点不交 G 副本。普通子图包含一个相应大小的顶点不交并，等价于达到该下界。",
+          "correspondence": "双语题面和假设逐式对应原文。图的重新编号、子图保边单射和完全图阈值将冻结 Lean 的全称蕴涵对应到原猜想，Lean 声明保留猜想方向供证明或否证。",
+          "definitions": "印本第 187–188 页定义普通顶点 Ramsey 数、红蓝边染色、顶点不交多副本和取整。Lean 用完全图的自然数阈值、同一顶点集上的红边子图及其边补图、积类型和自然数除法对应这些概念。",
+          "hypotheses": "中英文与 Lean 均考虑有限简单图，G 有至少一个顶点，m、n 是独立的正整数，且宿主强制红 mG 或蓝 nH。",
+          "reviewer": "site-review-Tm2ZxRc08ZTUHtnTzKH4kTnbz-eju5ItzM28cvFVsn8",
+          "scope": "第 192 页为任意有限宿主的第一目标下界。第 193 页给出较弱通用界，第 194 页提出同图同重数的对角问题及独立的星森林边数 Ramsey 公式。",
+          "source_statement": "1978 年原刊印本第 192 页 Multiple Copies 首段 It is plausible 一句断言，每个 F → (mG,nH) 的宿主都含至少 ⌊r(mG,nH)/|V(G)|⌋ 个顶点不交的 G。"
+        },
+        "dependencies": "固定书面证据由第 187 页的箭头与顶点阈值、第 188 页的星图构造以及对 K3、K4 和宿主匹配数的直接计算组成。第 193 页用于核对较弱界的适用范围。",
+        "domains": "g、h、f 给出三个有限顶点类型，g 为正保证分母有效。m、n 为正且独立，各颜色的图保留全部宿主顶点。",
+        "evidence": {
+          "audit_sha256": "bc55cda8929483bfb2aeacec9b22d1aeee2480c48b89ba2adc0f592828ad5b36",
+          "owner_pull_request": 1,
+          "proposal_sha256": "5c66e319eebd234cd25405f0980e2a5d3fe3e2399921b04858203b79ea272849"
+        },
+        "nonvacuity": "K4 和三叶星都强制红单边或蓝三叶星。三叶星满足前件却只有一条可选匹配边，故它给出冻结全称命题的实际否证。",
+        "preparer": "site-publication-67818c823ebe3147b4716e496fe038ccabba4025",
+        "reviewer": "site-review-Tm2ZxRc08ZTUHtnTzKH4kTnbz-eju5ItzM28cvFVsn8",
+        "source_sha256": "d323995eea26d43a695dd52b586464d4ff13a138fa687c41e3d28696b525bd7e",
+        "target_digest": "ff1b5488e85490020741875ede7196f0e04b0dc284c9115f35d083e761d93997"
+      },
+      "source": {
+        "authors": [
+          "S. A. Burr",
+          "P. Erdős",
+          "R. J. Faudree",
+          "C. C. Rousseau",
+          "R. H. Schelp"
+        ],
+        "locator": "Printed p. 192, Multiple Copies, opening paragraph and the complete-host lower bound proposed there.",
+        "path": "README.md",
+        "prior_credit": "Burr, Erdős, Faudree, Rousseau and Schelp proposed the bound on p. 192 and proved weaker bounds on p. 193. Setting the targets to an edge and a three-leaf star gives a counterexample, using the single-star coloring observation from p. 188.",
+        "revision": "67818c823ebe3147b4716e496fe038ccabba4025",
+        "sha256": "d323995eea26d43a695dd52b586464d4ff13a138fa687c41e3d28696b525bd7e"
+      },
+      "state": "ready",
+      "target_digest": "ff1b5488e85490020741875ede7196f0e04b0dc284c9115f35d083e761d93997"
     }
   }
 }
