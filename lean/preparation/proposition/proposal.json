@@ -1,0 +1,115 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $G$ be a finite simple graph with at least one vertex, let $H$ and $F$ be finite simple graphs",
+      "id": "finite-simple-graphs",
+      "lean_fragment": "∀ (g h : ℕ) (G : SimpleGraph (Fin g)) (H : SimpleGraph (Fin h))\n    (m n f : ℕ) (F : SimpleGraph (Fin f)),\n    0 < g",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "设 $G$ 是至少有一个顶点的有限简单图，$H$ 和 $F$ 是有限简单图，$m,n\\ge 1$ 为整数。",
+      "id": "positive-parameters",
+      "lean_fragment": "0 < g → 0 < m → 0 < n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The graphs $mG$ and $nH$ are the vertex-disjoint unions of the indicated numbers of copies.",
+      "id": "disjoint-unions",
+      "lean_fragment": "private def copies {v : ℕ} (c : ℕ) (G : SimpleGraph (Fin v)) :\n    SimpleGraph (Fin c × Fin v) :=\n  SimpleGraph.fromRel (fun u w ↦ u.1 = w.1 ∧ G.Adj u.2 w.2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$F\\to(A,B)$ 表示任意将 $F$ 的边染成红、蓝两色，必有红色的 $A$ 副本或蓝色的 $B$ 副本。",
+      "id": "edge-colouring",
+      "lean_fragment": "private def arrows {v a b : Type} (F : SimpleGraph v)\n    (A : SimpleGraph a) (B : SimpleGraph b) : Prop :=\n  ∀ R : SimpleGraph v, R ≤ F → A.IsContained R ∨ B.IsContained (F \\ R)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The ordinary Ramsey number $r(A,B)$ is the least integer $N$ with $K_N\\to(A,B)$, where $K_N$ is the complete graph on $N$ vertices.",
+      "id": "ordinary-ramsey-number",
+      "lean_fragment": "private noncomputable def vertexRamsey {a b : Type}\n    (A : SimpleGraph a) (B : SimpleGraph b) : ℕ :=\n  sInf {N : ℕ | arrows (⊤ : SimpleGraph (Fin N)) A B}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Copies are ordinary subgraphs. The copies counted in the conclusion are taken in $F$ itself.",
+      "id": "ordinary-subgraphs",
+      "lean_fragment": "(copies (vertexRamsey (copies m G) (copies n H) / g) G).IsContained F",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "If $F\\to(mG,nH)$, must $F$ contain at least $\\left\\lfloor r(mG,nH)/|V(G)|\\right\\rfloor$ pairwise vertex-disjoint copies of $G$?",
+      "id": "asymmetric-packing-bound",
+      "lean_fragment": "arrows F (copies m G) (copies n H) →\n      (copies (vertexRamsey (copies m G) (copies n H) / g) G).IsContained F",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-67818c823ebe3147b4716e496fe038ccabba4025",
+  "reading": {
+    "en": {
+      "contribution": "The frozen Lean statement captures the full asymmetric claim. For a single edge as the first target and a three-leaf star as the second, the vertex Ramsey number is four. The three-leaf star itself forces those targets and has maximum matching size one, below the required two.",
+      "credit": "S. A. Burr, P. Erdős, R. J. Faudree, C. C. Rousseau and R. H. Schelp proposed the bound on printed page 192 of their 1978 paper. Their star construction on page 188 supplies the host for the disproof. Their theorem and corollaries on page 193 give weaker general bounds.",
+      "motivation": "A smallest complete Ramsey host can pack copies of the first target graph by dividing its vertices into blocks. The conjecture asks whether the same lower bound holds in every finite host that forces the two colour targets.",
+      "statement": "Let $G$ be a finite simple graph with at least one vertex, let $H$ and $F$ be finite simple graphs, and let $m,n\\ge 1$ be integers. If $F\\to(mG,nH)$, must $F$ contain at least $\\left\\lfloor r(mG,nH)/|V(G)|\\right\\rfloor$ pairwise vertex-disjoint copies of $G$?",
+      "title": "The complete-host lower bound for disjoint copies in asymmetric Ramsey graphs"
+    },
+    "zh": {
+      "contribution": "冻结 Lean 声明保留完整的非对角命题。第一目标取单边、第二目标取三叶星时，普通顶点 Ramsey 数为四。三叶星本身强制这两个颜色目标，最大匹配只有一条边，低于猜想要求的两条。",
+      "credit": "Burr、Erdős、Faudree、Rousseau 和 Schelp 在 1978 年论文印本第 192 页提出该下界。第 188 页的星图构造提供反例宿主。第 193 页的定理和推论给出较弱的通用下界。",
+      "motivation": "最小的完全 Ramsey 宿主可以按第一目标图的顶点数分组，得到顶点不交的副本。原猜想问每个强制同一对颜色目标的有限宿主是否都能容纳这么多副本。",
+      "statement": "设 $G$ 是至少有一个顶点的有限简单图，$H$ 和 $F$ 是有限简单图，$m,n\\ge 1$ 为整数。若 $F\\to(mG,nH)$，则 $F$ 是否必然包含至少 $\\left\\lfloor r(mG,nH)/|V(G)|\\right\\rfloor$ 个两两顶点不交的 $G$ 副本？",
+      "title": "非对角 Ramsey 图中顶点不交副本的完全图下界"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-075242-3369-DisjointCopiesForcedByAsymmetricRamseyGraphs",
+  "review_scope": {
+    "boundary_cases": "g=1 与 m=n=1 均可取。空 H 使蓝目标为空、顶点阈值为零并只要求零个 G。星图反例在严格大于零的图阶和重数上成立。",
+    "correspondence": {
+      "conclusion": "结论要求在 F 本身找到至少取整后的顶点不交 G 副本。普通子图包含一个相应大小的顶点不交并，等价于达到该下界。",
+      "correspondence": "双语题面和假设逐式对应原文。图的重新编号、子图保边单射和完全图阈值将冻结 Lean 的全称蕴涵对应到原猜想，Lean 声明保留猜想方向供证明或否证。",
+      "definitions": "印本第 187–188 页定义普通顶点 Ramsey 数、红蓝边染色、顶点不交多副本和取整。Lean 用完全图的自然数阈值、同一顶点集上的红边子图及其边补图、积类型和自然数除法对应这些概念。",
+      "hypotheses": "中英文与 Lean 均考虑有限简单图，G 有至少一个顶点，m、n 是独立的正整数，且宿主强制红 mG 或蓝 nH。",
+      "reviewer": "site-review-Tm2ZxRc08ZTUHtnTzKH4kTnbz-eju5ItzM28cvFVsn8",
+      "scope": "第 192 页为任意有限宿主的第一目标下界。第 193 页给出较弱通用界，第 194 页提出同图同重数的对角问题及独立的星森林边数 Ramsey 公式。",
+      "source_statement": "1978 年原刊印本第 192 页 Multiple Copies 首段 It is plausible 一句断言，每个 F → (mG,nH) 的宿主都含至少 ⌊r(mG,nH)/|V(G)|⌋ 个顶点不交的 G。"
+    },
+    "dependencies": "固定书面证据由第 187 页的箭头与顶点阈值、第 188 页的星图构造以及对 K3、K4 和宿主匹配数的直接计算组成。第 193 页用于核对较弱界的适用范围。",
+    "domains": "g、h、f 给出三个有限顶点类型，g 为正保证分母有效。m、n 为正且独立，各颜色的图保留全部宿主顶点。",
+    "nonvacuity": "K4 和三叶星都强制红单边或蓝三叶星。三叶星满足前件却只有一条可选匹配边，故它给出冻结全称命题的实际否证。",
+    "preparer": "site-publication-67818c823ebe3147b4716e496fe038ccabba4025",
+    "reviewer": "site-review-Tm2ZxRc08ZTUHtnTzKH4kTnbz-eju5ItzM28cvFVsn8",
+    "source_sha256": "d323995eea26d43a695dd52b586464d4ff13a138fa687c41e3d28696b525bd7e",
+    "target_digest": "ff1b5488e85490020741875ede7196f0e04b0dc284c9115f35d083e761d93997"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "S. A. Burr",
+      "P. Erdős",
+      "R. J. Faudree",
+      "C. C. Rousseau",
+      "R. H. Schelp"
+    ],
+    "locator": "Printed p. 192, Multiple Copies, opening paragraph and the complete-host lower bound proposed there.",
+    "path": "README.md",
+    "prior_credit": "Burr, Erdős, Faudree, Rousseau and Schelp proposed the bound on p. 192 and proved weaker bounds on p. 193. Setting the targets to an edge and a three-leaf star gives a counterexample, using the single-star coloring observation from p. 188.",
+    "revision": "67818c823ebe3147b4716e496fe038ccabba4025",
+    "sha256": "d323995eea26d43a695dd52b586464d4ff13a138fa687c41e3d28696b525bd7e"
+  },
+  "source_digest": "d323995eea26d43a695dd52b586464d4ff13a138fa687c41e3d28696b525bd7e",
+  "sources": {
+    "README.md": {
+      "sha256": "d323995eea26d43a695dd52b586464d4ff13a138fa687c41e3d28696b525bd7e"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nprivate def copies {v : ℕ} (c : ℕ) (G : SimpleGraph (Fin v)) :\n    SimpleGraph (Fin c × Fin v) :=\n  SimpleGraph.fromRel (fun u w ↦ u.1 = w.1 ∧ G.Adj u.2 w.2)\n\nprivate def arrows {v a b : Type} (F : SimpleGraph v)\n    (A : SimpleGraph a) (B : SimpleGraph b) : Prop :=\n  ∀ R : SimpleGraph v, R ≤ F → A.IsContained R ∨ B.IsContained (F \\ R)\n\nprivate noncomputable def vertexRamsey {a b : Type}\n    (A : SimpleGraph a) (B : SimpleGraph b) : ℕ :=\n  sInf {N : ℕ | arrows (⊤ : SimpleGraph (Fin N)) A B}\n\ndef wishpool_target_prop : Prop :=\n  ∀ (g h : ℕ) (G : SimpleGraph (Fin g)) (H : SimpleGraph (Fin h))\n    (m n f : ℕ) (F : SimpleGraph (Fin f)),\n    0 < g → 0 < m → 0 < n → arrows F (copies m G) (copies n H) →\n      (copies (vertexRamsey (copies m G) (copies n H) / g) G).IsContained F\n",
+    "state": "preparing",
+    "target_digest": "ff1b5488e85490020741875ede7196f0e04b0dc284c9115f35d083e761d93997"
+  },
+  "target_id": "proposition"
+}
