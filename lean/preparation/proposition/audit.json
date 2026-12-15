@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "若 H 为空，蓝色目标为空图，完全图阈值为零。若 F 为空且 H 非空，箭头前件无法成立。",
+      "clause": "finite-simple-graphs",
+      "conclusion": "有限编号只固定表示方式。重新编号保留边染色、普通子图包含关系和顶点不交性。",
+      "definitions": "SimpleGraph 表示对称且无自环的邻接关系，准确覆盖有限无向、无环、无重边图。",
+      "dependencies": "有限图的顶点编号使用 Fin 的基数。图的边关系由 SimpleGraph 单独承载，因此编号不改变邻接。",
+      "hypotheses": "目标对 G 单独要求 g 为正，因为结论的分母是 G 的阶。H 与 F 可以取给定顶点数上的任意简单图。",
+      "nonvacuity": "一条边和三叶星分别可在 Fin 2 和 Fin 4 上表示，实际包含在全称量化域中。",
+      "quantifiers": "全称量化顶点数 g、h、f 和对应顶点集上的简单图。对有限图重新编号即可得到相应的 Fin 表示。",
+      "scope_and_credit": "有限简单无向图的约定来自五位作者的印本第 187 页。第 192 页首段将这些图作为副本下界的对象。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "g 可等于一，m 和 n 也都可等于一。g 等于零会使原式的分母失去数学意义。",
+      "clause": "positive-parameters",
+      "conclusion": "结论对每组满足正值条件的参数断言相应副本下界。冻结公式无需另加参数大小关系。",
+      "definitions": "Fin g 的基数等于 g，m 和 n 分别是红色 G 与蓝色 H 的副本数标签数。",
+      "dependencies": "原刊使用第 188 页的多副本记号及取整约定。Lean 中自然数正性等价于至少为一。",
+      "hypotheses": "三个正值条件在箭头前件之前共同作为蕴涵的前提。G 和 H 的重数可独立选取。",
+      "nonvacuity": "m 和 n 同取一已产生星图实例。正值前提允许实际宿主满足箭头并检验所求下界。",
+      "quantifiers": "对所有自然数 g、m、n 施加正值条件，覆盖自然语言中分母非零和正整数重数的要求。",
+      "scope_and_credit": "第 192 页命题允许独立的正整数重数。第 193 页个别推论为其自身结论加入重数大小条件。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "重数一给出与基图同构的图。重数零时顶点积为空，这也涵盖结论中的零副本情形。",
+      "clause": "disjoint-unions",
+      "conclusion": "每个副本内部复制基图的全部边，索引不同的顶点集互不相交且副本之间没有边。",
+      "definitions": "Fin c 与 Fin v 的积给出副本号及基图顶点。两点相邻恰在副本号相等且基图相应顶点相邻时。",
+      "dependencies": "采用 SimpleGraph.fromRel 和积类型实现原刊的顶点不交并。跨副本无边由索引相等条件给出。",
+      "hypotheses": "基图的邻接对称且无自环。用它构造的关系已经继承这两个性质，fromRel 保留预期边集。",
+      "nonvacuity": "两个单边副本含四个互异顶点和两条边。含这两个副本的普通子图需要宿主存在大小二的匹配。",
+      "quantifiers": "copies 对任意重数 c 和有限基图 G 定义。目标分别用 m 和 n 实例化两种颜色的目标图。",
+      "scope_and_credit": "顶点不交并见印本第 187–188 页。第 188 页的星图构造对任意正重数陈述，反例只需取一。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "取 R 为空得到全蓝染色，取 R 等于 F 得到全红染色。保留全部顶点也使孤立顶点可计入副本。",
+      "clause": "edge-colouring",
+      "conclusion": "每种染色至少满足一个分支，即红图含 A 或蓝图含 B。两支同时成立也满足析取。",
+      "definitions": "蓝边图为 F 差 R，与红图有相同的宿主顶点集。红、蓝边集互斥，其并为宿主边集。",
+      "dependencies": "图上偏序给出邻接包含，图差从宿主边集中删去红边得到蓝边。两个 IsContained 使用同一普通包含语义。",
+      "hypotheses": "每种染色对应一个 R ≤ F，每个这样的 R 也确定一种红蓝染色。允许一种颜色没有边。",
+      "nonvacuity": "星图 F 有红边时提供红单边。红边为空时，F 的三条边和四个顶点提供蓝三叶星。",
+      "quantifiers": "对宿主 F 顶点集上的每个红边图 R 全称量化。R ≤ F 逐边限制红图只能取宿主已有的边。",
+      "scope_and_credit": "箭头定义取自印本第 187 页。第 188 页星图观察给出上述染色论证，覆盖反例的箭头前提。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "空蓝目标允许 N 为零。单边与三叶星的例子中，N 至多三时全蓝染色给出失败。",
+      "clause": "ordinary-ramsey-number",
+      "conclusion": "除法使用完全宿主的最少顶点数 r。任意宿主的顶点数至少为 r，因为箭头可由加边保留。",
+      "definitions": "顶元素 ⊤ 是 Fin N 上的完全图，sInf 在非空的自然数阈值集合上给出最小元素。",
+      "dependencies": "最小顶点数与最小完全图阶相等，依据是同一顶点集上把宿主补成完全图后，任意染色可限制回原宿主。",
+      "hypotheses": "两个目标图都是有限简单图。有限 Ramsey 定理保证某个完全图满足箭头，因此阈值集合非空。",
+      "nonvacuity": "K4 只要有红边便成功，全蓝时包含以任一顶点为中心的三叶星，故最小阈值恰为四。",
+      "quantifiers": "取所有满足箭头条件的自然数 N。顶点数 N 由完全图的顶点类型 Fin N 决定。",
+      "scope_and_credit": "普通顶点 Ramsey 数的定义见印本第 187 页。第 188 页定理一所讨论的边数是它的星图构造背景。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "空副本图总能包含在宿主中。若宿主是完全图，只要顶点数充足即可放入任意固定数目的普通副本。",
+      "clause": "ordinary-subgraphs",
+      "conclusion": "所求副本可以使用 F 中任意边，并可通过同一个包含关系见证整个两两顶点不交的副本族。",
+      "definitions": "普通子图包含允许宿主在单射像中有额外边。一个单射同时映射所有副本，所以不同副本的顶点像互斥。",
+      "dependencies": "IsContained 的保边单射语义与 copies 的积顶点类型合用，提供所有不同副本之间的全局顶点不交性。",
+      "hypotheses": "颜色中的包含用相应颜色子图作宿主。最终包含直接用原宿主 F 作宿主。",
+      "nonvacuity": "三叶星的任意两条边共用中心。即便允许副本像之间有额外边，也找不到两条顶点不交边。",
+      "quantifiers": "每次 IsContained 要求存在一个从副本图全体顶点到相关宿主图的单射，保留源图的边。",
+      "scope_and_credit": "印本第 192 页先由完全图中的分组得到基准，再把同一普通子图意义下的副本数下界推广到任意 F。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "在最小完全宿主上，按每组 g 个顶点分组可达到该数，顶点计数也排除更多副本。一般宿主可严格低于该数。",
+      "clause": "asymmetric-packing-bound",
+      "conclusion": "结论是至少取整后的副本数。可从更大的顶点不交副本族选出恰好所需数量见证包含。",
+      "definitions": "正的 g 等于 G 的顶点数，因此自然数除法给出向下取整。copies 用该整数构造所需副本族。",
+      "dependencies": "印本第 193 页推论 6(a) 用 mk+nl−nj−1 作分子，其中 j 为 H 的独立数。反例中 k=2、l=4、j=3，推出一条边。",
+      "hypotheses": "箭头前提要求每种染色出现红 mG 或蓝 nH。结论计数在整个 F 上且只计第一目标的基图 G。",
+      "nonvacuity": "取 G 为单边、H 和 F 都为三叶星，m 和 n 均为一。箭头成立，取整下界为二而实际最多一。",
+      "quantifiers": "任意满足箭头前提的有限宿主 F 都需达到下界。分子使用有序的一对颜色目标 mG 和 nH。",
+      "scope_and_credit": "完整否证针对第 192 页非对角全称命题。第 193 页的较弱通用界和第 194 页只取相同目标和相同重数的问题各有自身范围。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "5c66e319eebd234cd25405f0980e2a5d3fe3e2399921b04858203b79ea272849",
+  "repository": "lean4human/L4H-20261215-075242-3369-DisjointCopiesForcedByAsymmetricRamseyGraphs",
+  "reviewer_operation": "site-review-Tm2ZxRc08ZTUHtnTzKH4kTnbz-eju5ItzM28cvFVsn8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "印本第 187–188 页给出图、双色箭头、顶点阈值、副本和取整的约定。第 192 页首段明确提出把完全宿主的第一目标下界推广到任意宿主，双语稿和冻结 Lean 保留其全部实质条件。将第 188 页的星图构造取 k=1、l=3、m=n=1，宿主有红边时给出红 K₂，全蓝时给出蓝 K₁,₃。K₃ 全蓝失败而 K₄ 的每种染色均成功，故顶点 Ramsey 数是四。星图匹配数是一，低于所求的 ⌊4/2⌋=2，完整否证该全称命题。第 193 页推论 6(a) 在同一例子保证的下界恰为一。第 194 页同图同重数和星森林边数问题另有各自的原文。",
+  "source_digest": "d323995eea26d43a695dd52b586464d4ff13a138fa687c41e3d28696b525bd7e",
+  "target_id": "proposition"
+}
