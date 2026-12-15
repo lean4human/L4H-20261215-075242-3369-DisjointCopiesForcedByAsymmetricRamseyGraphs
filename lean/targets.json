@@ -9,5 +9,37 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-075242-3369-DisjointCopiesForcedByAsymmetricRamseyGraphs",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "ff1b5488e85490020741875ede7196f0e04b0dc284c9115f35d083e761d93997",
+      "source": {
+        "revision": "6059a70489bfca36cea7fde84b40ed869602859c",
+        "path": "README.md",
+        "sha256": "5c05d16a690ac7de43f79f52c6ca60021eadec19ad99ef83b2152ed8f4fb9830",
+        "authors": [
+          "S. A. Burr",
+          "P. Erdős",
+          "R. J. Faudree",
+          "C. C. Rousseau",
+          "R. H. Schelp"
+        ],
+        "locator": "Printed p. 192, Multiple Copies, opening paragraph and the complete-host lower bound proposed there.",
+        "prior_credit": "Burr, Erdős, Faudree, Rousseau and Schelp proposed the bound on p. 192 and proved weaker bounds on p. 193. Setting the targets to an edge and a three-leaf star gives a counterexample, using the single-star coloring observation from p. 188."
+      },
+      "reading": {
+        "en": {
+          "statement": "Let $G$ be a finite simple graph with at least one vertex, let $H$ and $F$ be finite simple graphs, and let $m,n\\ge 1$ be integers. If $F\\to(mG,nH)$, must $F$ contain at least $\\left\\lfloor r(mG,nH)/|V(G)|\\right\\rfloor$ pairwise vertex-disjoint copies of $G$?",
+          "title": "The complete-host lower bound for disjoint copies in asymmetric Ramsey graphs",
+          "value": "The target makes the exact lower bound asserted for the first graph testable over all finite hosts and allows a concrete counterexample to settle the statement."
+        },
+        "zh": {
+          "statement": "设 $G$ 是至少有一个顶点的有限简单图，$H$ 和 $F$ 是有限简单图，$m,n\\ge 1$ 为整数。若 $F\\to(mG,nH)$，则 $F$ 是否必然包含至少 $\\left\\lfloor r(mG,nH)/|V(G)|\\right\\rfloor$ 个两两顶点不交的 $G$ 副本？",
+          "title": "非对角 Ramsey 图中顶点不交副本的完全图下界",
+          "value": "冻结目标明确断言对任意有限宿主中第一种图的副本数下界，允许用一个固定反例否证。"
+        }
+      }
+    }
+  }
 }
