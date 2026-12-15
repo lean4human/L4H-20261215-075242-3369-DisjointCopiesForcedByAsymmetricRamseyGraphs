@@ -15,9 +15,9 @@
       "state": "preparing",
       "target_digest": "ff1b5488e85490020741875ede7196f0e04b0dc284c9115f35d083e761d93997",
       "source": {
-        "revision": "6059a70489bfca36cea7fde84b40ed869602859c",
+        "revision": "67818c823ebe3147b4716e496fe038ccabba4025",
         "path": "README.md",
-        "sha256": "5c05d16a690ac7de43f79f52c6ca60021eadec19ad99ef83b2152ed8f4fb9830",
+        "sha256": "d323995eea26d43a695dd52b586464d4ff13a138fa687c41e3d28696b525bd7e",
         "authors": [
           "S. A. Burr",
           "P. Erdős",
